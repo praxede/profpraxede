@@ -149,6 +149,8 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 .btn.bad{background:#d6455b;color:#fff;border-color:#d6455b}
 .qfb{margin:1rem 0 .8rem;min-height:3.2rem}
 
+.okcard{max-width:48rem;margin-top:1.5rem;padding:1.2rem 1.4rem;background:#0a1120;border:2px solid var(--marker);border-radius:.5rem}
+.okcard .msg{white-space:pre-line;color:var(--muted);margin:.6rem 0}
 /* WhatsApp fixo */
 .fab{position:fixed;right:1rem;bottom:1rem;z-index:10;display:flex;align-items:center;gap:.5rem;background:var(--wa);color:#fff;font-weight:700;text-decoration:none;padding:.8rem 1.1rem;border:2px solid var(--line);border-radius:3rem;box-shadow:4px 4px 0 var(--line)}
 .fab:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
@@ -164,17 +166,19 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 
 <svg id="trail" aria-hidden="true">
   <defs>
-    <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#3d8bff"/><stop offset="1" stop-color="#f5b041"/></linearGradient>
-    <radialGradient id="thw"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dbe8ff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="thb"><stop offset="0" stop-color="#e3efff"/><stop offset=".35" stop-color="#3d8bff"/><stop offset="1" stop-color="#3d8bff" stop-opacity="0"/></radialGradient>
     <radialGradient id="th"><stop offset="0" stop-color="#fff2c9"/><stop offset=".35" stop-color="#f5b041"/><stop offset="1" stop-color="#f5b041" stop-opacity="0"/></radialGradient>
+    <radialGradient id="thw"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dbe8ff"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
   </defs>
-  <path id="tgl" fill="none" stroke="url(#tg)" stroke-width="12" stroke-opacity=".12" stroke-linecap="round"/>
-  <path id="tb" fill="none" stroke="url(#tg)" stroke-width="2.5" stroke-opacity=".55" stroke-linecap="round"/>
-  <path id="t2" fill="none" stroke="#f5b041" stroke-width="1.5" stroke-opacity=".5" stroke-linecap="round"/>
-  <path id="t3" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-opacity=".4" stroke-linecap="round"/>
-  <circle id="thead" class="hd" r="22" fill="url(#th)"/>
-  <circle id="h2" class="hd" r="14" fill="url(#th)"/>
-  <circle id="h3" class="hd" r="12" fill="url(#thw)"/>
+  <path id="gl1" fill="none" stroke="#3d8bff" stroke-width="12" stroke-opacity=".1" stroke-linecap="round"/>
+  <path id="gl2" fill="none" stroke="#f5b041" stroke-width="12" stroke-opacity=".1" stroke-linecap="round"/>
+  <path id="gl3" fill="none" stroke="#ffffff" stroke-width="12" stroke-opacity=".1" stroke-linecap="round"/>
+  <path id="ln1" fill="none" stroke="#3d8bff" stroke-width="2" stroke-opacity=".45" stroke-linecap="round"/>
+  <path id="ln2" fill="none" stroke="#f5b041" stroke-width="2" stroke-opacity=".45" stroke-linecap="round"/>
+  <path id="ln3" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity=".45" stroke-linecap="round"/>
+  <circle id="bl1" class="hd" r="16" fill="url(#thb)"/>
+  <circle id="bl2" class="hd" r="16" fill="url(#th)"/>
+  <circle id="bl3" class="hd" r="16" fill="url(#thw)"/>
 </svg>
 <header class="top">
   <div class="wrap">
@@ -306,6 +310,16 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
         <button class="btn wa" type="submit">Enviar pelo WhatsApp</button>
       </div>
     </form>
+
+    <div class="okcard" id="wa-card" hidden>
+      <strong>Quase lá!</strong>
+      <p class="msg" id="wa-msg"></p>
+      <p>Se o WhatsApp não abriu sozinho, toque no botão para enviar essa mensagem ao professor.</p>
+      <div class="btns">
+        <a class="btn wa" id="wa-go" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <button type="button" class="btn" id="wa-copy">Copiar mensagem</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -443,6 +457,14 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
     });
   });
 
+  // copiar a mensagem
+  document.getElementById("wa-copy").addEventListener("click",function(){
+    var b=this, t=document.getElementById("wa-msg").textContent;
+    function ok(){ b.textContent="Copiado!"; setTimeout(function(){ b.textContent="Copiar mensagem"; },2000); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,function(){}); }
+    else { var a=document.createElement("textarea"); a.value=t; document.body.appendChild(a); a.select(); try{document.execCommand("copy");ok();}catch(e){} a.remove(); }
+  });
+
   // envio: monta a mensagem e abre o WhatsApp
   document.getElementById("form-agenda").addEventListener("submit", function(e){
     e.preventDefault();
@@ -456,7 +478,12 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
       "Dia: " + dataBR + "\n" +
       "Horário: " + document.getElementById("hora").value +
       (obs ? "\nPreciso de ajuda com: " + obs : "");
-    window.open(wa(msg), "_blank", "noopener");
+    var go=document.getElementById("wa-go"), card=document.getElementById("wa-card");
+    go.href=wa(msg);
+    document.getElementById("wa-msg").textContent=msg;
+    card.hidden=false;
+    card.scrollIntoView({behavior:"smooth",block:"center"});
+    go.click(); // tenta abrir direto; se o navegador bloquear, o botão do cartão resolve
   });
 </script>
 <script>
@@ -545,39 +572,35 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 (function(){
   var svg=document.getElementById("trail"); if(!svg) return;
   function $(i){return document.getElementById(i);}
-  var tb=$("tb"),tgl=$("tgl"),t2=$("t2"),t3=$("t3"),h1=$("thead"),h2=$("h2"),h3=$("h3"),grad=$("tg");
+  var N=[1,2,3], ln={}, gl={}, bl={}, L={}, cfg={};
+  N.forEach(function(i){ ln[i]=$("ln"+i); gl[i]=$("gl"+i); bl[i]=$("bl"+i); });
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var L1=0,L2=0,L3=0,H=0,done=false,t0=performance.now(),INTRO=3500;
-  function wave(W,h,amp,lam,ph){var d="",cx=W/2;for(var y=0;y<=h;y+=6){d+=(y?"L":"M")+(cx+amp*Math.sin(y/lam*6.2832+ph)).toFixed(1)+" "+y+" ";}return d;}
+  var W=0,H=0,done=false,t0=performance.now(),INTRO=3500,SPEED=60;
+  function xAt(c,y){return W/2+c.amp*Math.sin(y/c.lam*6.2832+c.ph);}
+  function wave(c){var d="";for(var y=0;y<=H;y+=6){d+=(y?"L":"M")+xAt(c,y).toFixed(1)+" "+y+" ";}return d;}
   function build(){
     svg.style.height="0px";
-    var W=document.documentElement.clientWidth;
+    W=document.documentElement.clientWidth;
     H=Math.max(document.documentElement.scrollHeight,window.innerHeight);
     svg.style.height=H+"px"; svg.setAttribute("viewBox","0 0 "+W+" "+H);
-    var lam=Math.max(1100,W*0.9), d1=wave(W,H,W*0.48,lam,0.6), d2=wave(W,H,W*0.42,lam*1.25,2.6), d3=wave(W,H,W*0.45,lam*0.85,4.4);
-    [tb,tgl].forEach(function(p){p.setAttribute("d",d1);});
-    t2.setAttribute("d",d2); t3.setAttribute("d",d3);
-    grad.setAttribute("y2",H);
-    L1=tb.getTotalLength(); L2=t2.getTotalLength(); L3=t3.getTotalLength();
-    [tb,tgl].forEach(function(p){p.style.strokeDasharray=done?"none":L1;});
-    t2.style.strokeDasharray=done?"none":L2; t3.style.strokeDasharray=done?"none":L3;
+    var lam=Math.max(1100,W*0.9), amp=W*0.46;
+    cfg={1:{amp:amp,lam:lam,ph:0.6},2:{amp:amp,lam:lam,ph:0.6+2.0944},3:{amp:amp,lam:lam,ph:0.6+4.1888}};
+    N.forEach(function(i){
+      var d=wave(cfg[i]); ln[i].setAttribute("d",d); gl[i].setAttribute("d",d);
+      L[i]=ln[i].getTotalLength();
+      var da=done?"none":L[i]; ln[i].style.strokeDasharray=da; gl[i].style.strokeDasharray=da;
+    });
   }
-  function fade(s,L){return Math.max(0,Math.min(1,s/90,(L-s)/90));}
+  function fade(y){return Math.max(0,Math.min(1,y/90,(H-y)/90));}
   function frame(now){
     var el=now-t0, i=reduce?1:Math.min(1,el/INTRO), e=1-Math.pow(1-i,3);
     if(!done){
-      tb.style.strokeDashoffset=tgl.style.strokeDashoffset=L1*(1-e);
-      t2.style.strokeDashoffset=L2*(1-e); t3.style.strokeDashoffset=L3*(1-e);
-      if(i>=1){done=true;[tb,tgl,t2,t3].forEach(function(p){p.style.strokeDasharray="none";p.style.strokeDashoffset=0;});}
+      N.forEach(function(k){ var o=L[k]*(1-e); ln[k].style.strokeDashoffset=o; gl[k].style.strokeDashoffset=o; });
+      if(i>=1){ done=true; N.forEach(function(k){ [ln[k],gl[k]].forEach(function(p){ p.style.strokeDasharray="none"; p.style.strokeDashoffset=0; }); }); }
     }
     if(done&&!reduce){
-      var tm=(el-INTRO)/1000, s1=(tm*80)%L1, s2=(tm*55+L2*0.5)%L2, s3=(tm*65+L3*0.25)%L3, p,f;
-      f=fade(s1,L1); h1.style.opacity=f;
-      p=tb.getPointAtLength(s1); h1.setAttribute("cx",p.x); h1.setAttribute("cy",p.y);
-      f=fade(s2,L2); h2.style.opacity=f;
-      p=t2.getPointAtLength(s2); h2.setAttribute("cx",p.x); h2.setAttribute("cy",p.y);
-      f=fade(s3,L3); h3.style.opacity=f;
-      p=t3.getPointAtLength(s3); h3.setAttribute("cx",p.x); h3.setAttribute("cy",p.y);
+      var y=((el-INTRO)/1000*SPEED)%H, f=fade(y);
+      N.forEach(function(k){ bl[k].style.opacity=f; bl[k].setAttribute("cx",xAt(cfg[k],y)); bl[k].setAttribute("cy",y); });
     }
     if(!(done&&reduce)) requestAnimationFrame(frame);
   }
