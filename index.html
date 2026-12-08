@@ -37,6 +37,11 @@ header.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
 .brand small{display:block;font:700 .68rem "Nunito Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--marker)}
 .brand{line-height:1.1;font:800 1.15rem "Bricolage Grotesque",sans-serif;text-decoration:none;color:var(--ink)}
+.brandbox{display:flex;align-items:center;gap:1rem}
+.hsocial{display:flex;align-items:center;gap:.7rem;padding-left:1rem;border-left:2px solid var(--line)}
+.hsocial a{display:inline-flex;opacity:.85;transition:opacity .12s,transform .12s}
+.hsocial a:hover{opacity:1;transform:translateY(-1px)}
+.hsocial img{display:block;width:20px;height:20px}
 nav{display:flex;gap:1.1rem;flex-wrap:wrap}
 nav a{color:var(--ink);text-decoration:none;font-weight:600}
 nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--marker)}
@@ -88,10 +93,6 @@ textarea{min-height:5rem;resize:vertical}
 .video .meta{padding:1rem}
 .video strong{display:block;font:800 1.1rem "Bricolage Grotesque",sans-serif}
 .video:hover{box-shadow:5px 5px 0 var(--marker)}
-.socials{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
-.btn.social{display:inline-flex;align-items:center;justify-content:center;padding:.8rem;background:#f4f7ff;border-color:#f4f7ff;box-shadow:4px 4px 0 var(--blue-dark)}
-.btn.social:hover{box-shadow:2px 2px 0 var(--blue-dark)}
-.btn.social img{width:1.7rem;height:1.7rem;flex:none}
 
 footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font-size:.95rem}
 
@@ -182,13 +183,15 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
 </svg>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#topo">Prof. Praxede<small>Matemática</small></a>
+    <div class="brandbox">
+      <a class="brand" href="#topo">Prof. Praxede<small>Matemática</small></a>
+      <div class="hsocial"><a href="https://www.youtube.com/@ipraxede" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="https://cdn.simpleicons.org/youtube/F5B041" alt="" width="20" height="20"></a><a href="https://www.instagram.com/ipraxede" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="https://cdn.simpleicons.org/instagram/F5B041" alt="" width="20" height="20"></a><a href="https://www.tiktok.com/@ipraxede" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/F5B041" alt="" width="20" height="20"></a></div>
+    </div>
     <nav aria-label="Seções">
       <a href="#aulas">Aulas e valores</a>
       <a href="#agendar">Agendar</a>
       <a href="#pratica">Matemática na prática</a>
       <a href="#videos">Vídeos</a>
-      <a href="#redes">Redes</a>
     </nav>
   </div>
 </header>
@@ -406,18 +409,6 @@ footer{border-top:2px solid var(--line);padding:1.5rem 0;color:var(--muted);font
         <div class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#ffd93d"/></svg></div>
         <div class="meta"><strong>Título do vídeo 3</strong>Breve descrição do que o aluno vai aprender.</div>
       </a>
-    </div>
-  </div>
-</section>
-
-<!-- REDES -->
-<section id="redes" style="padding-top:0">
-  <div class="wrap">
-    <h2 class="sec-title">Me siga nas redes</h2>
-    <div class="socials">
-      <a class="btn social" href="https://www.youtube.com/@ipraxede" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="" width="22" height="22"></a>
-      <a class="btn social" href="https://www.instagram.com/ipraxede" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="" width="22" height="22"></a>
-      <a class="btn social" href="https://www.tiktok.com/@ipraxede" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><img src="https://cdn.simpleicons.org/tiktok/000000" alt="" width="22" height="22"></a>
     </div>
   </div>
 </section>
